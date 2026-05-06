@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Virtual: Pengenalan Alat & Fungsi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
+    <header class="glass-header">
+        <h1><i class="fa-solid fa-flask"></i> Laboratorium Virtual Interaktif</h1>
+        <nav>
+            <button class="nav-btn active" data-target="gallery-section">Galeri Alat Lab</button>
+            <button class="nav-btn" data-target="simulation-section">Simulasi Interaktif</button>
+            <button class="nav-btn" data-target="article-section">Artikel CRISPR-Cas9</button>
+            <button class="action-btn qr-btn" id="show-qr-btn" title="Bagikan via QR Code"><i class="fa-solid fa-qrcode"></i></button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Gallery Section -->
+        <section id="gallery-section" class="active-section">
+            <div class="section-header">
+                <h2>Mengenal Alat-Alat Laboratorium</h2>
+                <p>Klik pada setiap alat untuk melihat detail fungsi dan cara penggunaannya.</p>
+            </div>
+            <div class="gallery-grid" id="equipment-grid">
+                <!-- Cards will be populated by JS -->
+            </div>
+        </section>
+
+        <!-- Simulation Section -->
+        <section id="simulation-section">
+            <div class="section-header">
+                <h2>Simulasi: Reaksi Pemanasan</h2>
+                <p>Ikuti instruksi di layar untuk melakukan simulasi percobaan sederhana.</p>
+            </div>
+            <div class="simulation-container glass-panel">
+                <div class="sim-workspace">
+                    <div class="shelf" id="tools-shelf">
+                        <div class="sim-tool" id="sim-beaker" title="Gelas Kimia (Berisi Cairan)">
+                            <i class="fa-solid fa-prescription-bottle"></i>
+                        </div>
+                        <div class="sim-tool" id="sim-pipette" title="Pipet Tetes">
+                            <i class="fa-solid fa-eye-dropper"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="experiment-table">
+                        <div class="sim-target-zone" id="zone-flask">
+                            <div class="sim-flask" id="sim-erlenmeyer">
+                                <div class="liquid-level" id="flask-liquid"></div>
+                                <i class="fa-solid fa-flask"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="sim-target-zone" id="zone-burner">
+                            <div class="sim-burner" id="sim-bunsen">
+                                <div class="flame" id="burner-flame"></div>
+                                <div class="burner-body"></div>
+                                <div class="burner-base"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="sim-instructions glass-panel-dark">
+                    <h3>Instruksi</h3>
+                    <ul id="sim-steps">
+                        <li class="active-step">1. Klik <strong>Pipet Tetes</strong> untuk mengambil cairan biru dari Gelas Kimia.</li>
+                        <li>2. Klik <strong>Labu Erlenmeyer</strong> untuk memindahkan cairan ke dalamnya.</li>
+                        <li>3. Klik <strong>Labu Erlenmeyer</strong> lagi untuk memindahkannya ke atas Pembakar Bunsen.</li>
+                        <li>4. Klik <strong>Pembakar Bunsen</strong> untuk menyalakannya dan amati perubahan warnanya.</li>
+                        <li>5. <strong>Selesai!</strong> Cairan bereaksi terhadap panas.</li>
+                    </ul>
+                    <button id="reset-sim" class="btn-primary" style="display:none; margin-top:15px;">Ulangi Simulasi</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Article Section -->
+        <section id="article-section">
+            <div class="section-header">
+                <h2>Teknologi Masa Depan: CRISPR-Cas9</h2>
+                <p>Memahami revolusi penyuntingan genetik secara ringkas dan informatif.</p>
+            </div>
+            
+            <div class="article-container glass-panel">
+                <article>
+                    <h3>Apa itu CRISPR-Cas9?</h3>
+                    <p>CRISPR-Cas9 (Clustered Regularly Interspaced Short Palindromic Repeats dan CRISPR-associated protein 9) adalah teknologi penyuntingan gen yang sangat presisi, murah, dan cepat. Diadaptasi dari sistem pertahanan alami bakteri terhadap virus, ilmuwan kini dapat menggunakannya untuk memotong, menambahkan, atau mengubah sekuens DNA pada organisme apa pun.</p>
+                    
+                    <div class="article-highlight">
+                        <i class="fa-solid fa-dna"></i>
+                        <div>
+                            <h4>Mekanisme Dasar</h4>
+                            <p><strong>1. Guide RNA (gRNA):</strong> RNA panduan yang dirancang khusus untuk mengenali target urutan DNA spesifik.</p>
+                            <p><strong>2. Enzim Cas9:</strong> Berfungsi sebagai "gunting molekuler" yang akan memotong untaian DNA tepat di lokasi yang diarahkan oleh gRNA.</p>
+                        </div>
+                    </div>
+
+                    <h3>Aplikasi Terkini dalam Dunia Ilmiah</h3>
+                    <ul class="article-list">
+                        <li><strong>Pengobatan Penyakit Genetik:</strong> Uji klinis telah menunjukkan keberhasilan dalam mengobati penyakit seperti anemia sel sabit (Sickle Cell Anemia) dan beta-thalassemia dengan memperbaiki mutasi genetik langsung pada sel pasien.</li>
+                        <li><strong>Pertanian Presisi:</strong> Menciptakan tanaman yang lebih tahan terhadap hama, penyakit, dan kekeringan tanpa harus memasukkan gen dari spesies lain (non-transgenik), sehingga meningkatkan ketahanan pangan global.</li>
+                        <li><strong>Bioteknologi & Penemuan Obat:</strong> Mengembangkan model penyakit pada sel atau hewan uji dengan sangat cepat, mempercepat penelitian dalam mencari obat baru untuk kanker dan Alzheimer.</li>
+                    </ul>
+
+                    <h3>Tantangan dan Etika</h3>
+                    <p>Meskipun memiliki potensi revolusioner, CRISPR juga membawa dilema etika, terutama terkait <em>germline editing</em> (penyuntingan gen pada embrio yang dapat diturunkan ke generasi berikutnya). Selain itu, masalah <em>off-target effects</em> (pemotongan DNA di luar target) masih menjadi fokus utama para peneliti untuk terus disempurnakan demi keamanan klinis.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Equipment Details -->
+    <div id="equipment-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body">
+                <div class="modal-icon" id="modal-icon"></div>
+                <div class="modal-info">
+                    <h3 id="modal-title">Nama Alat</h3>
+                    <div class="badge">Fungsi</div>
+                    <p id="modal-function" class="function-text">Fungsi utama alat ini.</p>
+                    <div class="badge">Cara Penggunaan</div>
+                    <ol id="modal-usage" class="usage-list">
+                        <!-- Usage steps here -->
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for QR Code -->
+    <div id="qr-modal" class="modal-overlay">
+        <div class="modal-content glass-panel" style="max-width: 400px; text-align: center;">
+            <button class="close-modal" id="close-qr-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" style="flex-direction: column; align-items: center; gap: 1rem;">
+                <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Akses di Perangkat Lain</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                    Scan QR Code ini untuk membuka aplikasi. <br>
+                    <small>Catatan: Perangkat Anda harus berada dalam jaringan yang sama dan aplikasi harus dijalankan melalui Local Server.</small>
+                </p>
+                <div id="qrcode-container" style="background: white; padding: 15px; border-radius: 8px;"></div>
+                <p id="qr-url-text" style="color: var(--accent); font-size: 0.8rem; margin-top: 1rem; word-break: break-all;"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Laboratorium Virtual | Simulasi Edukasi</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
